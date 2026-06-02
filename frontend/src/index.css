@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Lavender palette */
+  --lavender-50:  #f5f3ff;
+  --lavender-100: #ede9fe;
+  --lavender-200: #ddd6fe;
+  --lavender-300: #c4b5fd;
+  --lavender-400: #a78bfa;
+  --lavender-500: #8b5cf6;
+  --lavender-600: #7c3aed;
+
+  /* Off-white / cream */
+  --cream-50:  #fdfcfa;
+  --cream-100: #faf8f4;
+  --cream-200: #f5f1ea;
+  --cream-300: #ede8df;
+
+  /* Butter yellow */
+  --butter-100: #fefce8;
+  --butter-200: #fef9c3;
+  --butter-300: #fef08a;
+  --butter-400: #facc15;
+  --butter-500: #eab308;
+
+  /* Soft rose accent */
+  --rose-soft: #fce7f3;
+  --rose-mid:  #fbcfe8;
+
+  /* Text */
+  --text-primary: #2d2640;
+  --text-secondary: #6b5f8a;
+  --text-muted: #9e95b8;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 20px rgba(139,92,246,0.08);
+  --shadow-card: 0 4px 24px rgba(139,92,246,0.10);
+  --shadow-lift: 0 8px 32px rgba(139,92,246,0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--cream-100);
+  color: var(--text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--lavender-50); }
+::-webkit-scrollbar-thumb { background: var(--lavender-300); border-radius: 3px; }
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid var(--lavender-400);
+  outline-offset: 2px;
+}
+
+/* Global transitions */
+button, a, input, select {
+  transition: all 0.18s ease;
+}
+
+/* Utility: serif display */
+.font-display {
+  font-family: 'DM Serif Display', serif;
+}
+
+/* Page enter animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: fadeUp 0.35s ease forwards;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--lavender-100) 25%, var(--lavender-50) 50%, var(--lavender-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
